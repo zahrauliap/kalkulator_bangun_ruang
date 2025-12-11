@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #d4a574 50%, #8b6f47 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(139, 111, 71, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6b4423;
+            margin-bottom: 30px;
+            font-size: 28px;
+            border-bottom: 3px solid #d4a574;
+            padding-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #6b4423;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e8d4b8;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #fefdfb;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #d4a574;
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+        }
+
+        .input-fields {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 111, 71, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .info-text {
+            text-align: center;
+            color: #8b6f47;
+            margin-top: 20px;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">📐</div>
+        <h1>Kalkulator Volume Bangun Ruang</h1>
+        
+        <div class="form-group">
+            <label for="bangunRuang">Pilih Bangun Ruang:</label>
+            <select id="bangunRuang" onchange="tampilkanInput()">
+                <option value="">-- Pilih Bangun Ruang --</option>
+                <option value="balok">Balok</option>
+                <option value="tabung">Tabung</option>
+                <option value="bola">Bola</option>
+                <option value="prisma">Prisma Segitiga</option>
+                <option value="kerucut">Kerucut</option>
+            </select>
+        </div>
+
+        <!-- Input untuk Balok -->
+        <div id="input-balok" class="input-fields">
+            <div class="form-group">
+                <label for="panjang">Panjang:</label>
+                <input type="number" id="panjang" placeholder="Masukkan panjang" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="lebar">Lebar:</label>
+                <input type="number" id="lebar" placeholder="Masukkan lebar" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="tinggiBalok">Tinggi:</label>
+                <input type="number" id="tinggiBalok" placeholder="Masukkan tinggi" step="0.01">
+            </div>
+        </div>
+
+        <!-- Input untuk Tabung -->
+        <div id="input-tabung" class="input-fields">
+            <div class="form-group">
+                <label for="jejariTabung">Jari-jari:</label>
+                <input type="number" id="jejariTabung" placeholder="Masukkan jari-jari" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="tinggiTabung">Tinggi:</label>
+                <input type="number" id="tinggiTabung" placeholder="Masukkan tinggi" step="0.01">
+            </div>
+        </div>
+
+        <!-- Input untuk Bola -->
+        <div id="input-bola" class="input-fields">
+            <div class="form-group">
+                <label for="jejariBola">Jari-jari:</label>
+                <input type="number" id="jejariBola" placeholder="Masukkan jari-jari" step="0.01">
+            </div>
+        </div>
+
+        <!-- Input untuk Prisma Segitiga -->
+        <div id="input-prisma" class="input-fields">
+            <div class="form-group">
+                <label for="tinggiAlas">Tinggi Alas Segitiga:</label>
+                <input type="number" id="tinggiAlas" placeholder="Masukkan tinggi alas" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="panjangAlas">Panjang Alas Segitiga:</label>
+                <input type="number" id="panjangAlas" placeholder="Masukkan panjang alas" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="tinggiPrisma">Tinggi Prisma:</label>
+                <input type="number" id="tinggiPrisma" placeholder="Masukkan tinggi prisma" step="0.01">
+            </div>
+        </div>
+
+        <!-- Input untuk Kerucut -->
+        <div id="input-kerucut" class="input-fields">
+            <div class="form-group">
+                <label for="jejariAlas">Jari-jari Alas:</label>
+                <input type="number" id="jejariAlas" placeholder="Masukkan jari-jari alas" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="tinggiKerucut">Tinggi Kerucut:</label>
+                <input type="number" id="tinggiKerucut" placeholder="Masukkan tinggi kerucut" step="0.01">
+            </div>
+        </div>
+
+        <button onclick="hitungVolume()">Hitung Volume</button>
+        
+        <p class="info-text">Hasil perhitungan akan ditampilkan dalam bentuk alert</p>
+    </div>
+
+    <script>
+        function tampilkanInput() {
+            // Sembunyikan semua input
+            const allInputs = document.querySelectorAll('.input-fields');
+            allInputs.forEach(input => {
+                input.style.display = 'none';
+            });
+
+            // Tampilkan input sesuai pilihan
+            const pilihan = document.getElementById('bangunRuang').value;
+            if (pilihan) {
+                document.getElementById('input-' + pilihan).style.display = 'block';
+            }
+        }
+
+        function hitungVolume() {
+            const pilihan = document.getElementById('bangunRuang').value;
+            let volume = 0;
+            let rumus = '';
+            let perhitungan = '';
+            let inputDetails = '';
+            let namaBangun = '';
+            let pesan = '';
+
+            if (!pilihan) {
+                alert('⚠️ Silakan pilih bangun ruang terlebih dahulu!');
+                return;
+            }
+
+            namaBangun = document.getElementById('bangunRuang').options[document.getElementById('bangunRuang').selectedIndex].text;
+
+            switch(pilihan) {
+                case 'balok':
+                    const p = parseFloat(document.getElementById('panjang').value);
+                    const l = parseFloat(document.getElementById('lebar').value);
+                    const tBalok = parseFloat(document.getElementById('tinggiBalok').value);
+                    
+                    if (isNaN(p) || isNaN(l) || isNaN(tBalok) || p <= 0 || l <= 0 || tBalok <= 0) {
+                        alert('⚠️ Mohon masukkan nilai yang valid untuk semua input!');
+                        return;
+                    }
+                    
+                    volume = p * l * tBalok;
+                    rumus = 'V = Panjang × Lebar × Tinggi';
+                    perhitungan = `V = ${p} × ${l} × ${tBalok} = ${volume.toFixed(2)}`;
+                    inputDetails = `Panjang: ${p} satuan\nLebar: ${l} satuan\nTinggi: ${tBalok} satuan`;
+                    break;
+
+                case 'tabung':
+                    const rTabung = parseFloat(document.getElementById('jejariTabung').value);
+                    const tTabung = parseFloat(document.getElementById('tinggiTabung').value);
+                    
+                    if (isNaN(rTabung) || isNaN(tTabung) || rTabung <= 0 || tTabung <= 0) {
+                        alert('⚠️ Mohon masukkan nilai yang valid untuk semua input!');
+                        return;
+                    }
+                    
+                    volume = 3.14 * rTabung * rTabung * tTabung;
+                    rumus = 'V = 3,14 × Jari-jari × Jari-jari × Tinggi';
+                    perhitungan = `V = 3,14 × ${rTabung} × ${rTabung} × ${tTabung} = ${volume.toFixed(2)}`;
+                    inputDetails = `Jari-jari: ${rTabung} satuan\nTinggi: ${tTabung} satuan`;
+                    break;
+
+                case 'bola':
+                    const rBola = parseFloat(document.getElementById('jejariBola').value);
+                    
+                    if (isNaN(rBola) || rBola <= 0) {
+                        alert('⚠️ Mohon masukkan nilai yang valid!');
+                        return;
+                    }
+                    
+                    volume = 3.14 * rBola * rBola * rBola;
+                    rumus = 'V = 3,14 × Jari-jari × Jari-jari × Jari-jari';
+                    perhitungan = `V = 3,14 × ${rBola} × ${rBola} × ${rBola} = ${volume.toFixed(2)}`;
+                    inputDetails = `Jari-jari: ${rBola} satuan`;
+                    break;
+
+                case 'prisma':
+                    const tAlas = parseFloat(document.getElementById('tinggiAlas').value);
+                    const pAlas = parseFloat(document.getElementById('panjangAlas').value);
+                    const tPrisma = parseFloat(document.getElementById('tinggiPrisma').value);
+                    
+                    if (isNaN(tAlas) || isNaN(pAlas) || isNaN(tPrisma) || tAlas <= 0 || pAlas <= 0 || tPrisma <= 0) {
+                        alert('⚠️ Mohon masukkan nilai yang valid untuk semua input!');
+                        return;
+                    }
+                    
+                    volume = 0.5 * tAlas * pAlas * tPrisma;
+                    rumus = 'V = 0,5 × Tinggi_Alas × Panjang_Alas × Tinggi_Prisma';
+                    perhitungan = `V = 0,5 × ${tAlas} × ${pAlas} × ${tPrisma} = ${volume.toFixed(2)}`;
+                    inputDetails = `Tinggi Alas: ${tAlas} satuan\nPanjang Alas: ${pAlas} satuan\nTinggi Prisma: ${tPrisma} satuan`;
+                    break;
+
+                case 'kerucut':
+                    const rAlas = parseFloat(document.getElementById('jejariAlas').value);
+                    const tKerucut = parseFloat(document.getElementById('tinggiKerucut').value);
+                    
+                    if (isNaN(rAlas) || isNaN(tKerucut) || rAlas <= 0 || tKerucut <= 0) {
+                        alert('⚠️ Mohon masukkan nilai yang valid untuk semua input!');
+                        return;
+                    }
+                    
+                    volume = (1/3) * 3.14 * rAlas * rAlas * tKerucut;
+                    rumus = 'V = 1/3 × 3,14 × Jari-jari_Alas × Jari-jari_Alas × Tinggi';
+                    perhitungan = `V = 1/3 × 3,14 × ${rAlas} × ${rAlas} × ${tKerucut} = ${volume.toFixed(2)}`;
+                    inputDetails = `Jari-jari Alas: ${rAlas} satuan\nTinggi Kerucut: ${tKerucut} satuan`;
+                    break;
+            }
+
+            // Tampilkan hasil dalam alert
+            pesan = `🎯 HASIL PERHITUNGAN VOLUME ${namaBangun.toUpperCase()}\n`;
+            pesan += `${'='.repeat(50)}\n\n`;
+            pesan += `📊 DATA INPUT:\n${inputDetails}\n\n`;
+            pesan += `📐 RUMUS:\n${rumus}\n\n`;
+            pesan += `🔢 PERHITUNGAN:\n${perhitungan}\n\n`;
+            pesan += `${'='.repeat(50)}\n`;
+            pesan += `✅ VOLUME ${namaBangun.toUpperCase()}: ${volume.toFixed(2)} satuan³`;
+
+            alert(pesan);
+        }
+    </script>
+</body>
+</html>
